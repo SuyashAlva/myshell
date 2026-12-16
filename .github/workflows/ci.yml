@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        cc: [gcc, clang]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install clang sanitizer runtime
+        if: matrix.cc == 'clang'
+        run: sudo apt-get update && sudo apt-get install -y libclang-rt-18-dev
+      - name: Build
+        run: make CC=${{ matrix.cc }}
+      - name: Test
+        run: make test CC=${{ matrix.cc }}
+      - name: Test under AddressSanitizer + UBSan
+        run: make asan CC=${{ matrix.cc }}

@@ -1,0 +1,7 @@
+/build/
+/build-asan/
+/myshell
+/myshell-asan
+__pycache__/
+*.o
+*.d
